@@ -1,22 +1,30 @@
 {% set title = "Турнир" %}
 {% set user = ["Progamer Progamer", "BananaUser", "GromiK", "Drax", "kleale", "Bonus", "Gamover"] %}
 {% set game = ["DOTA2", "CSGO", "LOL", "HEARTSTONE", "Overwatch", "Fortnite"] %}
-{% set team = ["Movistar Riders", "Gambit", "Liquid", "Mineski", "OG", "EG", "Empire", "Ehome", "Navi", "VICI", "KG", "Virtus.Pro"] %}
+{% set team = ["Movistar Riders", "Gambit", "Liquid", "Mineski", "OG", "EG", "Empire", "Ehome", "Navi", "VICI", "KG",
+"Virtus.Pro"] %}
 {% set teamlogo = ["team", "team1", "team2", "team3", "team4", "team5"] %}
 {% set tourlogo = ["tour1", "tour2", "tour3", "tour4"] %}
 {% set gamelogo = ["dota2", "csgo", "lol", "hs", "ow", "fn", "pubg", "rl", "artifact", "rs", "sc2"] %}
 {% set tour = ["Overwatch Contenders 2019", "Kuala-Lumpur Major 2019", "LCK 2019 Spring", "Dream League 2019" ] %}
 {% set num = ["1", "21", "34", "14", "3", "11", "7"] %}
 {% set news = [" Менеджер проектов StarLadder: «Miracle получил визу, но не полетел в Китай
-из-за личных обстоятельств»", "Virtus.pro вылетела с квалификации на европейский майнор IEM Katowice Major без 
-единой", "Нелепый отбор на майнор, читы, которых не было и другие новости утра", "Singularity и Kingdra прошли в закрытую европейскую квалификацию на Dota Pit Minor", "Winstrike и Pavaga Junior прошли в закрытую квалификацию на Dota Pit Minor", "Sayuw: «Стало легче играть с приходом Рината»", "Bafik про Na`Vi: «Когда я такие условия вижу, у меня возникает вопрос: почкму я не 
+из-за личных обстоятельств»", "Virtus.pro вылетела с квалификации на европейский майнор IEM Katowice Major без
+единой", "Нелепый отбор на майнор, читы, которых не было и другие новости утра", "Singularity и Kingdra прошли в
+закрытую европейскую квалификацию на Dota Pit Minor", "Winstrike и Pavaga Junior прошли в закрытую квалификацию на Dota
+Pit Minor", "Sayuw: «Стало легче играть с приходом Рината»", "Bafik про Na`Vi: «Когда я такие условия вижу, у меня
+возникает вопрос: почкму я не
 вижу результаты?»"] %}
 {% set date = ["1 января", "сегодня"] %}
 {% set flag = ["flag1", "flag2", "flag3"] %}
 {% set hero = ["hero1", "hero2", "hero3", "hero4"] %}
 {% set position = ["Carry", "Mid", "Jungle", "Top", "Support"] %}
-{% set com = ["С каких пор друид меняет атаку с ближней на дальнюю? выход с ульты это считается как с ближней на дальнюю? если да то почему, не считаете...", "Не понятно за что досталось дикому росту. Карта адекватна своей стоимости. Могли бы убрать взять карту после 10 кристаллов маны и оставить стоимость. А так нерф карты убывает почти все архетипы друида...", "Миллиард процентов 322 !
-Вчера выйграть инферно против ldlc ,обыграв их НА ПИКЕ ПРОТИВНИКИОВ со счетом 16-4,сегодня обыграть противников на их пике 16-4 и просрать инферно. ну-ну", "Рофло турик", "легкая для гамбит 2-0", "легкая для Team X, по прошлым играм."] %}
+{% set com = ["С каких пор друид меняет атаку с ближней на дальнюю? выход с ульты это считается как с ближней на
+дальнюю? если да то почему, не считаете...", "Не понятно за что досталось дикому росту. Карта адекватна своей стоимости.
+Могли бы убрать взять карту после 10 кристаллов маны и оставить стоимость. А так нерф карты убывает почти все архетипы
+друида...", "Миллиард процентов 322 !
+Вчера выйграть инферно против ldlc ,обыграв их НА ПИКЕ ПРОТИВНИКИОВ со счетом 16-4,сегодня обыграть противников на их
+пике 16-4 и просрать инферно. ну-ну", "Рофло турик", "легкая для гамбит 2-0", "легкая для Team X, по прошлым играм."] %}
 
 <!DOCTYPE html>
 <html>
@@ -63,9 +71,9 @@
     <main class="tour-page">
       <div class="header">
         <picture>
-            <source type="image/webp" srcset="../img/dummy/Dreamleague_logo_small.webp">
-            <img src="../img/dummy/Dreamleague_logo_small.png" alt="STREAM LOGO">
-          </picture>
+          <source type="image/webp" srcset="../img/dummy/Dreamleague_logo_small.webp">
+          <img src="../img/dummy/Dreamleague_logo_small.png" alt="STREAM LOGO">
+        </picture>
         <div class="hh">
           <div class="hblock">
             <h1>DreamLeague Seson 11</h1><b></b>
@@ -127,9 +135,105 @@
         </div>
 
 
+        <div class="gdiv">
+          {# Используем group_index для внешнего цикла, чтобы не конфликтовать с внутренним #}
+          {% for group_index in 1..2 %}
+          <div class="gtable">
+            <table class="table-striped table table-hover">
+              <thead>
+                <tr>
+                  <th colspan="2">Группа {{ group_index }}</th>
+                  <th><span data-toggle="tip" title="Игр">И</span></th>
+                  <th><span data-toggle="tip" title="Выиграно">В</span></th>
+                  <th><span data-toggle="tip" title="Ничьих">Н</span></th>
+                  <th><span data-toggle="tip" title="Проиграно">П</span></th>
+                  <th><span data-toggle="tip" title="Очков">О</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {# Первый блок: Основной этап (8 команд) #}
+                {% for row_index in 1..5 %}
+                <tr
+                  class="{% if row_index == 1 or row_index == 2 %} first{% endif %}{% if row_index == 3 or row_index == 4 %} second{% endif %}{% if row_index >= 5 %} third{% endif %}">
+                  <td>{{ row_index }}</td>
+                  <td>
+                    <a href="#" class="teamNameIco">
+                      <picture>
+                        <source type="image/webp" srcset="../img/dummy/{{ random(teamlogo) }}.png">
+                        <img src="./img/dummy/{{ random(teamlogo) }}.png" alt="">
+                      </picture>
+                      <span>
+                        {{ random(team) }}
+                        <sup>{{ random(team) }}</sup>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="tpo">5</td>
+                  <td class="tpo">3</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">7</td>
+                </tr>
+                {% endfor %}
 
-          <div class="gdiv">
-            <div class="row">
+                {# --- ДОБАВЛЕННЫЙ БЛОК: Название раунда --- #}
+                <tr class="round-header">
+                  <td colspan="7" class="tr-round">
+                    НАЗВАНИЕ РАУНДА
+                  </td>
+                </tr>
+                {# ---------------------------------------- #}
+
+                {# Второй блок: Плей-офф / Следующий раунд (3 команды) #}
+                {# Нумерация начинается заново с 1 #}
+                {% for row_index in 1..3 %}
+                <tr
+                  class="{% if row_index == 1 %} first{% endif %}{% if row_index == 2 %} second{% endif %}{% if row_index == 3 %} third{% endif %}">
+                  <td>{{ row_index }}</td>
+                  <td>
+                    <a href="#" class="teamNameIco">
+                      <picture>
+                        <source type="image/webp" srcset="../img/dummy/{{ random(teamlogo) }}.png">
+                        <img src="./img/dummy/{{ random(teamlogo) }}.png" alt="">
+                      </picture>
+                      <span>
+                        {{ random(team) }}
+                        <sup>{{ random(team) }}</sup>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="tpo">2</td>
+                  <td class="tpo">2</td>
+                  <td class="tpo">0</td>
+                  <td class="tpo">0</td>
+                  <td class="tpo">6</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endfor %}
+        </div>
+
+        <style>
+          .gtable .table tbody tr td.tr-round{
+            border-right: 0!important;
+            font-size: 11px;
+            font-weight: 500;
+            color: #707070;
+            line-height: normal;
+            padding: 6px 0;
+            background-color: #ffffff;
+            background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg);
+            background-position: 0 0, 5px 9px, 0 0, 5px 9px, 5px 0, 0 9px;
+            background-size: 10px 18px;
+        }
+
+        </style>
+
+{#
+        <div class="gdiv">
+          <div class="row">
 
             <div class="col-sm-6">
               <div class="gtable">
@@ -150,7 +254,8 @@
                       <td>
                         <a href="/ru/dota-2/team/prodota-gaming" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t5563.webp, /media/logo/_60/t5563.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t5563.webp, /media/logo/_60/t5563.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t5563.png, /media/logo/_60/t5563.png 2x">
                             <img src="/media/logo/_30/t5563.png">
                           </picture>
@@ -187,7 +292,8 @@
                       <td>
                         <a href="/ru/dota-2/team/elements-one" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t8759.webp, /media/logo/_60/t8759.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t8759.webp, /media/logo/_60/t8759.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t8759.png, /media/logo/_60/t8759.png 2x">
                             <img src="/media/logo/_30/t8759.png">
                           </picture>
@@ -205,7 +311,8 @@
                       <td>
                         <a href="/ru/dota-2/team/power-rangers" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t3452.webp, /media/logo/_60/t3452.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t3452.webp, /media/logo/_60/t3452.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t3452.png, /media/logo/_60/t3452.png 2x">
                             <img src="/media/logo/_30/t3452.png">
                           </picture>
@@ -223,7 +330,8 @@
                       <td>
                         <a href="/ru/dota-2/team/tbe" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t5954.webp, /media/logo/_60/t5954.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t5954.webp, /media/logo/_60/t5954.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t5954.png, /media/logo/_60/t5954.png 2x">
                             <img src="/media/logo/_30/t5954.png">
                           </picture>
@@ -241,7 +349,8 @@
                       <td>
                         <a href="/ru/dota-2/team/fantastic-5" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t5423.webp, /media/logo/_60/t5423.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t5423.webp, /media/logo/_60/t5423.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t5423.png, /media/logo/_60/t5423.png 2x">
                             <img src="/media/logo/_30/t5423.png">
                           </picture>
@@ -259,7 +368,8 @@
                       <td>
                         <a href="/ru/dota-2/team/valkyrie" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t8758.webp, /media/logo/_60/t8758.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t8758.webp, /media/logo/_60/t8758.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t8758.png, /media/logo/_60/t8758.png 2x">
                             <img src="/media/logo/_30/t8758.png">
                           </picture>
@@ -277,7 +387,8 @@
                       <td>
                         <a href="/ru/dota-2/team/alternate-attax" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t4544.webp, /media/logo/_60/t4544.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t4544.webp, /media/logo/_60/t4544.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t4544.png, /media/logo/_60/t4544.png 2x">
                             <img src="/media/logo/_30/t4544.png">
                           </picture>
@@ -295,7 +406,8 @@
                       <td>
                         <a href="/ru/dota-2/team/yellow-submarine" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t4186.webp, /media/logo/_60/t4186.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t4186.webp, /media/logo/_60/t4186.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t4186.png, /media/logo/_60/t4186.png 2x">
                             <img src="/media/logo/_30/t4186.png">
                           </picture>
@@ -329,7 +441,8 @@
                       <td>
                         <a href="/ru/dota-2/team/4-vikings-dane" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t7297.webp, /media/logo/_60/t7297.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t7297.webp, /media/logo/_60/t7297.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t7297.png, /media/logo/_60/t7297.png 2x">
                             <img src="/media/logo/_30/t7297.png">
                           </picture>
@@ -347,7 +460,8 @@
                       <td>
                         <a href="/ru/dota-2/team/sqreen-squad" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t3757.webp, /media/logo/_60/t3757.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t3757.webp, /media/logo/_60/t3757.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t3757.png, /media/logo/_60/t3757.png 2x">
                             <img src="/media/logo/_30/t3757.png">
                           </picture>
@@ -365,7 +479,8 @@
                       <td>
                         <a href="/ru/dota-2/team/flipside-tactics" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t3576.webp, /media/logo/_60/t3576.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t3576.webp, /media/logo/_60/t3576.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t3576.png, /media/logo/_60/t3576.png 2x">
                             <img src="/media/logo/_30/t3576.png">
                           </picture>
@@ -421,7 +536,8 @@
                       <td>
                         <a href="/ru/dota-2/team/elements-one" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t8759.webp, /media/logo/_60/t8759.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t8759.webp, /media/logo/_60/t8759.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t8759.png, /media/logo/_60/t8759.png 2x">
                             <img src="/media/logo/_30/t8759.png">
                           </picture>
@@ -456,7 +572,8 @@
                       <td>
                         <a href="/ru/dota-2/team/power-rangers" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t3452.webp, /media/logo/_60/t3452.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t3452.webp, /media/logo/_60/t3452.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t3452.png, /media/logo/_60/t3452.png 2x">
                             <img src="/media/logo/_30/t3452.png">
                           </picture>
@@ -474,7 +591,8 @@
                       <td>
                         <a href="/ru/dota-2/team/tbe" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t5954.webp, /media/logo/_60/t5954.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t5954.webp, /media/logo/_60/t5954.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t5954.png, /media/logo/_60/t5954.png 2x">
                             <img src="/media/logo/_30/t5954.png">
                           </picture>
@@ -492,7 +610,8 @@
                       <td>
                         <a href="/ru/dota-2/team/fantastic-5" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t5423.webp, /media/logo/_60/t5423.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t5423.webp, /media/logo/_60/t5423.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t5423.png, /media/logo/_60/t5423.png 2x">
                             <img src="/media/logo/_30/t5423.png">
                           </picture>
@@ -527,7 +646,8 @@
                       <td>
                         <a href="/ru/dota-2/team/valkyrie" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t8758.webp, /media/logo/_60/t8758.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t8758.webp, /media/logo/_60/t8758.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t8758.png, /media/logo/_60/t8758.png 2x">
                             <img src="/media/logo/_30/t8758.png">
                           </picture>
@@ -545,7 +665,8 @@
                       <td>
                         <a href="/ru/dota-2/team/alternate-attax" class="teamNameIco">
                           <picture>
-                            <source srcset="/media/logo/_30/t4544.webp, /media/logo/_60/t4544.webp 2x" type="image/webp">
+                            <source srcset="/media/logo/_30/t4544.webp, /media/logo/_60/t4544.webp 2x"
+                              type="image/webp">
                             <source srcset="/media/logo/_30/t4544.png, /media/logo/_60/t4544.png 2x">
                             <img src="/media/logo/_30/t4544.png">
                           </picture>
@@ -565,7 +686,6 @@
 
           </div>
         </div>
-      
 
         <div class="gdiv">
           {% for i in 1..3 %}
@@ -612,6 +732,8 @@
           </div>
           {% endfor %}
         </div>
+#}
+
       </div>
 
       <div class="stage-block-odd stage-block">
@@ -713,7 +835,8 @@
                 <tr>
                   <th>место</th>
                   <td>Стокгольм, Швеция <img class="flag" src="../img/dummy/{{random(flag)}}.png" alt="">
-                    <br> стадион «Annexet»</td>
+                    <br> стадион «Annexet»
+                  </td>
                 </tr>
                 <tr>
                   <th>серия</th>
