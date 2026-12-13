@@ -30,83 +30,77 @@ Team X, по прошлым играм."] %}
 
 <!DOCTYPE html>
 <html>
-  {% include "./tpl/head.html" %}
+{% include "./tpl/head.html" %}
 
-  <body class="">
-    <div class="wrap">
-      <!-- aside -->
-      <aside class="sidebar">
-        <div class="scroller">
-          {% include "./tpl/gamenav.html" %}
+<body class="">
+  <div class="wrap">
+    <!-- aside -->
+    <aside class="sidebar">
+      <div class="scroller">
+        {% include "./tpl/gamenav.html" %}
 
+        <div class="hblock">
+          <h4>Новости DLS1</h4>
+          <b></b><span>20 декабря</span>
+        </div>
+
+
+        {% for i in 0..5 %} {% include "./tpl/newsblock.html" %} {% endfor %}
+
+        <div class="hblock"><b></b><span>19 декабря</span></div>
+        {% for i in 0..8 %} {% include "./tpl/newsblock.html" %} {% endfor %}
+        <div class="hblock"><b></b><span>16 декабря</span></div>
+        {% for i in 0..1 %} {% include "./tpl/newsblock.html" %} {% endfor %}
+
+        <div class="hblock"><b></b><span>15 декабря</span></div>
+        {% for i in 0..0 %} {% include "./tpl/newsblock.html" %} {% endfor %}
+
+
+        <div class="d-flex justify-content-center mt-3">
+          <button type="button" class="btn btn-sm btn-primary">
+            Все новости DLS1
+          </button>
+        </div>
+        <br /><br />
+      </div>
+    </aside>
+
+    <main class="tour-page">
+      <!--d-flex-->
+      <div class="header">
+        <picture>
+          <source type="image/webp" srcset="./img/dummy/Dreamleague_logo_small.webp">
+          <img src="./img/dummy/Dreamleague_logo_small.png" alt="STREAM LOGO">
+        </picture>
+        <div class="hh">
           <div class="hblock">
-            <h4>Новости DLS1</h4>
-            <b></b><span>20 декабря</span>
+            <h1>DreamLeague Seson 11</h1>
+            <b></b>
           </div>
-
-            
-            {% for i in 0..5 %} {% include "./tpl/newsblock.html" %} {% endfor %}
-
-            <div class="hblock"><b></b><span>19 декабря</span></div>
-            {% for i in 0..8 %} {% include "./tpl/newsblock.html" %} {% endfor %}
-            <div class="hblock"><b></b><span>16 декабря</span></div>
-            {% for i in 0..1 %} {% include "./tpl/newsblock.html" %} {% endfor %}
-
-            <div class="hblock"><b></b><span>15 декабря</span></div>
-            {% for i in 0..0 %} {% include "./tpl/newsblock.html" %} {% endfor %} 
-        
-
-          <div class="d-flex justify-content-center mt-3">
-            <button type="button" class="btn btn-sm btn-primary">
-              Все новости DLS1
-            </button>
-          </div>
-          <br /><br />
+          <span>19 марта - 3 апреля &nbsp;•&nbsp;
+            <i class="fa fa-trophy"></i> 120 000$</span>
         </div>
-      </aside>
-
-      <main class="tour-page">
-        <!--d-flex-->
-        <div class="header">
-          <picture>
-            <source type="image/webp" srcset="./img/dummy/Dreamleague_logo_small.webp">
-            <img src="./img/dummy/Dreamleague_logo_small.png" alt="STREAM LOGO">
-          </picture>
-          <div class="hh">
-            <div class="hblock">
-              <h1>DreamLeague Seson 11</h1>
-              <b></b>
-            </div>
-            <span
-              >19 марта - 3 апреля &nbsp;•&nbsp;
-              <i class="fa fa-trophy"></i> 120 000$</span
-            >
+        <div class="hr">
+          <div class="mr">
+            <span id="rates" class="m-rate">
+              <span class="gti-star" rel="5" onclick="rate(5)"></span>
+              <span class="gti-star" rel="4" onclick="rate(4)"></span>
+              <span class="gti-star starred-half" rel="3" onclick="rate(3)"></span>
+              <span class="gti-star starred" rel="2" onclick="rate(2)"></span>
+              <span class="gti-star starred" rel="1" onclick="rate(1)"></span>
+            </span>
+            <span id="brate">4.5</span>
           </div>
-          <div class="hr">
-            <div class="mr">
-              <span id="rates" class="m-rate">
-                <span class="gti-star" rel="5" onclick="rate(5)"></span>
-                <span class="gti-star" rel="4" onclick="rate(4)"></span>
-                <span
-                  class="gti-star starred-half"
-                  rel="3"
-                  onclick="rate(3)"
-                ></span>
-                <span class="gti-star starred" rel="2" onclick="rate(2)"></span>
-                <span class="gti-star starred" rel="1" onclick="rate(1)"></span>
-              </span>
-              <span id="brate">4.5</span>
-            </div>
-            <div class="sc">
-              <a href="#" class="fab fa-vk"></a>
-              <a href="#" class="fab fa-facebook-f"></a>
-              <a href="#" class="fab fa-twitter"></a>
-            </div>
+          <div class="sc">
+            <a href="#" class="fab fa-vk"></a>
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
           </div>
         </div>
+      </div>
 
-        {% include "./tpl/stages.html" %}
-        <!-- <div class="substage">
+      {% include "./tpl/stages.html" %}
+      <!-- <div class="substage">
           <ul class="nav nav-pills">
             <li class="nav-item">
               <a class="nav-link active" href="#">Active</a>
@@ -123,108 +117,298 @@ Team X, по прошлым играм."] %}
           </ul>
         </div> -->
 
-        <!-- START -->
+      <!-- START -->
 
-        <div class="page-topper">
-          <div class="gdiv">
-            {% for i in 1..3 %}
-            <div class="gtable">
-              <table class="table-striped table table-hover">
-                <thead>
-                  <tr>
-                    <th colspan="2">Группа {{i}}</th>
-                    <th></th>
-                    <th><span data-toggle="tip" title="Игр">И</span></th>
-                    <th><span data-toggle="tip" title="Выиграно">В</span></th>
-                    <th><span data-toggle="tip" title="Hичьих">H</span></th>
-                    <th><span data-toggle="tip" title="Проиграно">П</span></th>
-                    <th><span data-toggle="tip" title="Очков">О</span></th>
-                    <th><span data-toggle="tip" title="Очков">Раз</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {% for i in 1..8 %}
-                  <tr
-                    class="{% if i == 1 or i == 2 %} first{% endif %}{% if i == 3 or i == 4 %} second{% endif %}{% if i >= 5 %} third{% endif %}"
-                  >
-                    <td>{{i}}</td>
-                    <td>
-                      <a href="#" class="teamNameIco">
-                        <!-- <img class="flag" src="./img/dummy/{{random(flag)}}.png" alt=""> -->
-                        <picture>
-                          {% if i == 1 %}
+      <div class="page-topper">
+        <div class="gdiv">
+          {# Внешний цикл групп: используем group_index #}
+          {% for group_index in 1..3 %}
+          <div class="gtable">
+            <table class="table-striped table table-hover">
+              <thead>
+                <tr>
+                  <th colspan="2">Группа {{ group_index }}</th>
+                  <th></th>
+                  <th><span data-toggle="tip" title="Игр">И</span></th>
+                  <th><span data-toggle="tip" title="Выиграно">В</span></th>
+                  <th><span data-toggle="tip" title="Hичьих">H</span></th>
+                  <th><span data-toggle="tip" title="Проиграно">П</span></th>
+                  <th><span data-toggle="tip" title="Очков">О</span></th>
+                  <th><span data-toggle="tip" title="Очков">Раз</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {# ===== БЛОК 1: ОСНОВНОЙ ЭТАП (8 КОМАНД) ===== #}
+                {% for row_index in 1..8 %}
+                <tr
+                  class="{% if row_index == 1 or row_index == 2 %} first{% endif %}{% if row_index == 3 or row_index == 4 %} second{% endif %}{% if row_index >= 5 %} third{% endif %}">
+                  <td>{{ row_index }}</td>
+                  <td>
+                    <a href="#" class="teamNameIco">
+                      <picture>
+                        {% if row_index == 1 %}
+                        <source srcset="https://escorenews.com/media/logo/_30/t49.webp" type="image/webp" />
+                        <source srcset="https://escorenews.com//media/logo/_30/t49.png" />
+                        <img src="/media/logo/_30/t49.png" loading="lazy" alt="EG" />
+                        {% else %}
+                        <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                        <img src="./img/dummy/{{ random(teamlogo) }}.png" alt="" />
+                        {% endif %}
+                      </picture>
 
-                          <source
-                            srcset="
-                              https://escorenews.com/media/logo/_30/t49.webp
-                            "
-                            type="image/webp"
-                          />
-                          <source
-                            srcset="
-                              https://escorenews.com//media/logo/_30/t49.png
-                            "
-                          />
-                          <img
-                            src="/media/logo/_30/t49.png"
-                            loading="lazy"
-                            alt="EG"
-                          />
+                      <span>
+                        {% if row_index == 1 %} Movistar Riders {% else %}
+                        {{ random(team) }} {% endif %}
+                        <sup>{{ random(team) }}</sup>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="tpo">
+                    <span class="opener fas fa-chevron-right"></span>
+                  </td>
+                  <td class="tpo">5</td>
+                  <td class="tpo">3</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">7</td>
+                  <td class="tpo"><span class="green">+12</span></td>
+                </tr>
 
-                          {% else %}
-                          <source
-                            type="image/webp"
-                            srcset="./img/dummy/{{ random(teamlogo) }}.png"
-                          />
-                          <img
-                            src="./img/dummy/{{ random(teamlogo) }}.png"
-                            alt=""
-                          />
-
-                          {% endif %}
-                        </picture>
-
-                        <span>
-                          {% if i == 1 %} Movistar Riders {% else %}
-                          {{random(team)}} {% endif %}
-                          <!-- .<u>{{ random(team) }}</u> -->
-                          <sup>{{ random(team) }}</sup>
-                        </span>
-                      </a>
-                    </td>
-                    <td class="tpo">
-                      <span class="opener fas fa-chevron-right"></span>
-                    </td>
-                    <td class="tpo">5</td>
-                    <td class="tpo">3</td>
-                    <td class="tpo">1</td>
-                    <td class="tpo">1</td>
-                    <td class="tpo">7</td>
-                    <td class="tpo"><span class="green">+12</span></td>
-                  </tr>
-
-                  <tr class="subinfo">
-                    <td colspan="9">
-                      <div class="matches matches-full flex-table">
-                        {% for i in 1..8 %}
-                        <a
-                          class="article v_gl582"
-                          href="/ru/dota-2/dpc-2023-major-2/group-stage/evil-geniuses-vs-betboom-513502"
-                        >
-                          <div class="time">
-                            <i
-                              class="sct"
-                              rel="1"
-                              data-opt="ynt"
-                              data-format="%j% %ms% %y%, %h%:%i%"
-                              datetime="2023-04-30 18:19:00"
-                            >
-                              1{{i}} апр 2023
-                            </i>
-                            <!-- <u class="gl gl582"></u> -->
+                <tr class="subinfo">
+                  <td colspan="9">
+                    <div class="matches matches-full flex-table">
+                      {% for match_index in 1..8 %}
+                      <a class="article v_gl582"
+                        href="/ru/dota-2/dpc-2023-major-2/group-stage/evil-geniuses-vs-betboom-513502">
+                        <div class="time">
+                          <i class="sct" rel="1" data-opt="ynt" data-format="%j% %ms% %y%, %h%:%i%"
+                            datetime="2023-04-30 18:19:00">
+                            1{{ match_index }} апр 2023
+                          </i>
+                        </div>
+                        <div class="teams">
+                          <div class="score">
+                            <span class="type0">{{ random(['0','1','2']) }} : {{
+                              random(['0','1','2']) }}</span>
                           </div>
-                          <div class="teams">
-                            <!--
+                          <span>
+                            <picture>
+                              <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                              <source srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                              <img src="./img/dummy/{{ random(teamlogo) }}.png" loading="lazy"
+                                alt="{{ random(team) }}" />
+                            </picture>
+                            <b>{{ random(team) }}</b>
+                          </span>
+                        </div>
+                      </a>
+                      {% endfor %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+
+                {# ===== ЗАГОЛОВОК РАУНДА ===== #}
+                <tr class="round-header">
+                  <td colspan="9">НАЗВАНИЕ РАУНДА</td>
+                </tr>
+
+                {# ===== БЛОК 2: СЛЕДУЮЩИЙ РАУНД (3 КОМАНДЫ) ===== #}
+                {# Нумерация начинается заново с 1 #}
+                {% for row_index in 1..3 %}
+                <tr
+                  class="{% if row_index == 1 %} first{% endif %}{% if row_index == 2 %} second{% endif %}{% if row_index == 3 %} third{% endif %}">
+                  <td>{{ row_index }}</td>
+                  <td>
+                    <a href="#" class="teamNameIco">
+                      <picture>
+                        <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                        <img src="./img/dummy/{{ random(teamlogo) }}.png" alt="" />
+                      </picture>
+                      <span>
+                        {{ random(team) }}
+                        <sup>{{ random(team) }}</sup>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="tpo">
+                    <span class="opener fas fa-chevron-right"></span>
+                  </td>
+                  <td class="tpo">2</td>
+                  <td class="tpo">2</td>
+                  <td class="tpo">0</td>
+                  <td class="tpo">0</td>
+                  <td class="tpo">6</td>
+                  <td class="tpo"><span class="green">+5</span></td>
+                </tr>
+
+                <tr class="subinfo">
+                  <td colspan="9">
+                    <div class="matches matches-full flex-table">
+                      {% for match_index in 1..3 %}
+                      <a class="article v_gl582"
+                        href="/ru/dota-2/dpc-2023-major-2/group-stage/evil-geniuses-vs-betboom-513502">
+                        <div class="time">
+                          <i class="sct" rel="1" data-opt="ynt" data-format="%j% %ms% %y%, %h%:%i%"
+                            datetime="2023-04-30 18:19:00">
+                            1{{ match_index }} апр 2023
+                          </i>
+                        </div>
+                        <div class="teams">
+                          <div class="score">
+                            <span class="type0">{{ random(['0','1','2']) }} : {{
+                              random(['0','1','2']) }}</span>
+                          </div>
+                          <span>
+                            <picture>
+                              <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                              <source srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                              <img src="./img/dummy/{{ random(teamlogo) }}.png" loading="lazy"
+                                alt="{{ random(team) }}" />
+                            </picture>
+                            <b>{{ random(team) }}</b>
+                          </span>
+                        </div>
+                      </a>
+                      {% endfor %}
+                    </div>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% endfor %}
+        </div>
+
+        <style>
+          .matches .article {
+            font-size: 0.65rem;
+          }
+
+          .matches .article .time i {
+            font-weight: 500;
+          }
+
+          .matches .article .teams .score .type0 {
+            font-weight: 500;
+          }
+
+          .matches .article picture {
+            width: 1rem;
+            min-width: 1rem;
+            height: 1rem;
+          }
+
+          .matches-full .article .teams {
+            font-size: 0.7rem;
+          }
+
+          /* ===== Стиль для заголовка раунда ===== */
+          .gtable .table tbody tr.round-header td {
+            border-right: 0 !important;
+            font-size: 11px;
+            font-weight: 500;
+            color: #707070;
+            line-height: normal;
+            padding: 6px 0;
+            background-color: #ffffff;
+            background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, #f7f7f7 0.5deg, #f7f7f7 119.5deg, transparent 119.5deg, transparent 120deg);
+            background-position: 0 0, 5px 9px, 0 0, 5px 9px, 5px 0, 0 9px;
+            background-size: 10px 18px;
+          }
+
+          /* Чтобы клик по opener не выделял текст в ячейке */
+          .opener {
+            cursor: pointer;
+            user-select: none;          /* запрет выделения текста */
+            -webkit-user-select: none;
+            outline: none;              /* убираем рамку фокуса */
+            display: inline-block;
+            transition: transform 0.2s ease; /* плавный поворот */
+          }
+
+        </style>
+      </div>
+
+{#
+      <div class="page-topper">
+        <div class="gdiv">
+          {% for i in 1..3 %}
+          <div class="gtable">
+            <table class="table-striped table table-hover">
+              <thead>
+                <tr>
+                  <th colspan="2">Группа {{i}}</th>
+                  <th></th>
+                  <th><span data-toggle="tip" title="Игр">И</span></th>
+                  <th><span data-toggle="tip" title="Выиграно">В</span></th>
+                  <th><span data-toggle="tip" title="Hичьих">H</span></th>
+                  <th><span data-toggle="tip" title="Проиграно">П</span></th>
+                  <th><span data-toggle="tip" title="Очков">О</span></th>
+                  <th><span data-toggle="tip" title="Очков">Раз</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for i in 1..8 %}
+                <tr
+                  class="{% if i == 1 or i == 2 %} first{% endif %}{% if i == 3 or i == 4 %} second{% endif %}{% if i >= 5 %} third{% endif %}">
+                  <td>{{i}}</td>
+                  <td>
+                    <a href="#" class="teamNameIco">
+                      <!-- <img class="flag" src="./img/dummy/{{random(flag)}}.png" alt=""> -->
+                      <picture>
+                        {% if i == 1 %}
+
+                        <source srcset="
+                              https://escorenews.com/media/logo/_30/t49.webp
+                            " type="image/webp" />
+                        <source srcset="
+                              https://escorenews.com//media/logo/_30/t49.png
+                            " />
+                        <img src="/media/logo/_30/t49.png" loading="lazy" alt="EG" />
+
+                        {% else %}
+                        <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                        <img src="./img/dummy/{{ random(teamlogo) }}.png" alt="" />
+
+                        {% endif %}
+                      </picture>
+
+                      <span>
+                        {% if i == 1 %} Movistar Riders {% else %}
+                        {{random(team)}} {% endif %}
+                        <!-- .<u>{{ random(team) }}</u> -->
+                        <sup>{{ random(team) }}</sup>
+                      </span>
+                    </a>
+                  </td>
+                  <td class="tpo">
+                    <span class="opener fas fa-chevron-right"></span>
+                  </td>
+                  <td class="tpo">5</td>
+                  <td class="tpo">3</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">1</td>
+                  <td class="tpo">7</td>
+                  <td class="tpo"><span class="green">+12</span></td>
+                </tr>
+
+                <tr class="subinfo">
+                  <td colspan="9">
+                    <div class="matches matches-full flex-table">
+                      {% for i in 1..8 %}
+                      <a class="article v_gl582"
+                        href="/ru/dota-2/dpc-2023-major-2/group-stage/evil-geniuses-vs-betboom-513502">
+                        <div class="time">
+                          <i class="sct" rel="1" data-opt="ynt" data-format="%j% %ms% %y%, %h%:%i%"
+                            datetime="2023-04-30 18:19:00">
+                            1{{i}} апр 2023
+                          </i>
+                          <!-- <u class="gl gl582"></u> -->
+                        </div>
+                        <div class="teams">
+                          <!--
                               <span>
                                 {% if i == 1 %}
                                 <b>Movistar Riders</b>
@@ -252,32 +436,22 @@ Team X, по прошлым играм."] %}
                                 </picture>
                               </span>
                             -->
-                            <div class="score">
-                              <span class="type0"
-                                >{{ random(['0','1','2']) }} : {{
-                                random(['0','1','2']) }}</span
-                              >
-                            </div>
-                            <span>
-                              <picture>
-                                <source
-                                  type="image/webp"
-                                  srcset="./img/dummy/{{ random(teamlogo) }}.png"
-                                />
-                                <source
-                                  srcset="
-                                  ./img/dummy/{{ random(teamlogo) }}.png"
-                                />
-                                <img
-                                  src="./img/dummy/{{ random(teamlogo) }}.png"
-                                  loading="lazy"
-                                  alt="{{ random(team) }}"
-                                />
-                              </picture>
-                              <b>{{ random(team) }}</b>
-                            </span>
+                          <div class="score">
+                            <span class="type0">{{ random(['0','1','2']) }} : {{
+                              random(['0','1','2']) }}</span>
                           </div>
-                          <!-- <span
+                          <span>
+                            <picture>
+                              <source type="image/webp" srcset="./img/dummy/{{ random(teamlogo) }}.png" />
+                              <source srcset="
+                                  ./img/dummy/{{ random(teamlogo) }}.png" />
+                              <img src="./img/dummy/{{ random(teamlogo) }}.png" loading="lazy"
+                                alt="{{ random(team) }}" />
+                            </picture>
+                            <b>{{ random(team) }}</b>
+                          </span>
+                        </div>
+                        <!-- <span
                               class="tour"
                               onclick="goevent(this); return false;"
                             >
@@ -302,21 +476,21 @@ Team X, по прошлым играм."] %}
                                 />
                               </picture>
                             </span> -->
-                        </a>
-                        {% endfor %}
-                      </div>
-                    </td>
-                  </tr>
+                      </a>
+                      {% endfor %}
+                    </div>
+                  </td>
+                </tr>
 
-                  {% endfor %}
-                </tbody>
-              </table>
-            </div>
-            {% endfor %}
+                {% endfor %}
+              </tbody>
+            </table>
           </div>
+          {% endfor %}
+        </div>
 
-          <style>
-            /* 
+        <style>
+          /* 
               ВЫНЕС В ОБЩИЙ СТИЛЬ
             .opener {
               cursor: pointer;
@@ -361,166 +535,149 @@ Team X, по прошлым играм."] %}
             } 
             */
 
-            .matches .article{
-              font-size: 0.65rem;
-            }
+          .matches .article {
+            font-size: 0.65rem;
+          }
 
-            .matches .article .time i{
-              font-weight: 500
-            }
+          .matches .article .time i {
+            font-weight: 500
+          }
 
-            .matches .article .teams .score .type0{
-              font-weight: 500
-            }
+          .matches .article .teams .score .type0 {
+            font-weight: 500
+          }
 
-            .matches .article picture{
-              width: 1rem;
-              min-width: 1rem;
-              height: 1rem;
-            }
-            
-            .matches-full .article .teams{
-              font-size: 0.7rem;
-            }
-          </style>
-        </div>
+          .matches .article picture {
+            width: 1rem;
+            min-width: 1rem;
+            height: 1rem;
+          }
 
-        <div class="container">
-          <div class="row">
-            <div class="center col-lg-7 col-xl-8">
-              <div class="hblock">
-                <h2>Расписание матчей DreamLeague Seson 11</h2>
-                <b></b>
-                <span>
-                  <i
-                    title="Расписание пока не известно"
-                    class="tip"
-                    data-toggle="tip"
-                  ></i>
-                  <!-- <a href="#" title="Перезагрузить" class="refresh load" data-toggle="tip"></a> -->
-                  <a
-                    href="#"
-                    title="Перезагрузить"
-                    class="moptions"
-                    data-toggle="tip"
-                  ></a>
-                </span>
+          .matches-full .article .teams {
+            font-size: 0.7rem;
+          }
+        </style>
+      </div>
+#}
+
+      <div class="container">
+        <div class="row">
+          <div class="center col-lg-7 col-xl-8">
+            <div class="hblock">
+              <h2>Расписание матчей DreamLeague Seson 11</h2>
+              <b></b>
+              <span>
+                <i title="Расписание пока не известно" class="tip" data-toggle="tip"></i>
+                <!-- <a href="#" title="Перезагрузить" class="refresh load" data-toggle="tip"></a> -->
+                <a href="#" title="Перезагрузить" class="moptions" data-toggle="tip"></a>
+              </span>
+            </div>
+
+            <section class="matches matches-full">
+              <div class="flex-table">
+                {% for i in 0..14 %}
+                <article class="article tbd">
+                  <div class="time">
+                    <b href="#" class="live"></b>
+                    <u></u>
+                  </div>
+                  <div class="teams">
+                    <span>
+                      <b></b>
+                      <picture> </picture>
+                    </span>
+                    <div class="score">
+                      <span class="live"></span>
+                    </div>
+                    <span>
+                      <picture> </picture>
+                      <b></b>
+                    </span>
+                  </div>
+                  <div class="tpic">
+                    <picture class="tour"> </picture>
+                  </div>
+                </article>
+                {% endfor %}
               </div>
+            </section>
 
-              <section class="matches matches-full">
-                <div class="flex-table">
-                  {% for i in 0..14 %}
-                  <article class="article tbd">
-                    <div class="time">
-                      <b href="#" class="live"></b>
-                      <u></u>
-                    </div>
-                    <div class="teams">
-                      <span>
-                        <b></b>
-                        <picture> </picture>
-                      </span>
-                      <div class="score">
-                        <span class="live"></span>
-                      </div>
-                      <span>
-                        <picture> </picture>
-                        <b></b>
-                      </span>
-                    </div>
-                    <div class="tpic">
-                      <picture class="tour"> </picture>
-                    </div>
-                  </article>
-                  {% endfor %}
-                </div>
-              </section>
-
-              <!-- <a href="#" class="btn720">
+            <!-- <a href="#" class="btn720">
             <img src="./img/dummy/b720.png" alt="">
           </a> -->
+          </div>
+          <div class="rcol col-lg-5 col-xl-4">
+            <!-- rightcol -->
+            <div class="card card-team-lg card-team-lg-bg mt-4">
+              <div class="tourlogo">
+                <picture>
+                  <source type="image/webp" srcset="./img/dummy/{{random(tourlogo)}}.png" />
+                  <img src="./img/dummy/{{random(tourlogo)}}.png" alt="STREAM LOGO" />
+                </picture>
+              </div>
+              <table class="tinfo table table-sm">
+                <tr>
+                  <th>дата</th>
+                  <td>14 марта - 10 апреля</td>
+                </tr>
+                <tr>
+                  <th>призовые</th>
+                  <td>$ 1,000,000</td>
+                </tr>
+                <tr>
+                  <th>место</th>
+                  <td>
+                    Стокгольм, Швеция
+                    <img class="flag" src="./img/dummy/{{random(flag)}}.png" alt="" />
+                    <br />
+                    стадион «Annexet»
+                  </td>
+                </tr>
+                <tr>
+                  <th>серия</th>
+                  <td>DreamLeague</td>
+                </tr>
+                <tr>
+                  <th>участвует</th>
+                  <td>20 команд</td>
+                </tr>
+              </table>
+              <div class="tourdescription">
+                <p>
+                  <b>DreamLeague Season 11</b> (или Chongqing Major) станет
+                  третьим major турниром сезона 2018/19 Dota Pro Circuit. 16
+                  команд сразятся за $1,000,000 и 15,000 DPC очков в марте
+                  2019. Последние 3 дня турнира пройдут перед живой
+                  аудиторией.
+                </p>
+              </div>
             </div>
-            <div class="rcol col-lg-5 col-xl-4">
-              <!-- rightcol -->
-              <div class="card card-team-lg card-team-lg-bg mt-4">
-                <div class="tourlogo">
-                  <picture>
-                    <source
-                      type="image/webp"
-                      srcset="./img/dummy/{{random(tourlogo)}}.png"
-                    />
-                    <img
-                      src="./img/dummy/{{random(tourlogo)}}.png"
-                      alt="STREAM LOGO"
-                    />
-                  </picture>
-                </div>
-                <table class="tinfo table table-sm">
-                  <tr>
-                    <th>дата</th>
-                    <td>14 марта - 10 апреля</td>
-                  </tr>
-                  <tr>
-                    <th>призовые</th>
-                    <td>$ 1,000,000</td>
-                  </tr>
-                  <tr>
-                    <th>место</th>
-                    <td>
-                      Стокгольм, Швеция
-                      <img
-                        class="flag"
-                        src="./img/dummy/{{random(flag)}}.png"
-                        alt=""
-                      />
-                      <br />
-                      стадион «Annexet»
-                    </td>
-                  </tr>
-                  <tr>
-                    <th>серия</th>
-                    <td>DreamLeague</td>
-                  </tr>
-                  <tr>
-                    <th>участвует</th>
-                    <td>20 команд</td>
-                  </tr>
-                </table>
-                <div class="tourdescription">
-                  <p>
-                    <b>DreamLeague Season 11</b> (или Chongqing Major) станет
-                    третьим major турниром сезона 2018/19 Dota Pro Circuit. 16
-                    команд сразятся за $1,000,000 и 15,000 DPC очков в марте
-                    2019. Последние 3 дня турнира пройдут перед живой
-                    аудиторией.
-                  </p>
-                </div>
+
+            <section class="tour-teams-block">
+              <div class="hblock">
+                <h3>Участники неизвестны</h3>
+                <b></b>
               </div>
 
-              <section class="tour-teams-block">
-                <div class="hblock">
-                  <h3>Участники неизвестны</h3>
-                  <b></b>
-                </div>
+              {% for i in 0..3 %}
+              <a href="#" class="card-team tbd">
+                <span></span>
+                <picture> </picture>
+                <em></em>
+              </a>
+              {% endfor %}
+            </section>
 
-                {% for i in 0..3 %}
-                <a href="#" class="card-team tbd">
-                  <span></span>
-                  <picture> </picture>
-                  <em></em>
-                </a>
-                {% endfor %}
-              </section>
-
-              <!-- <a href="#" class="rbn mt-3"><img src="./img/dummy/rbn.png" alt=""></a> -->
-            </div>
+            <!-- <a href="#" class="rbn mt-3"><img src="./img/dummy/rbn.png" alt=""></a> -->
           </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </main>
+  </div>
 
-    {% include "./tpl/footer.html" %} {#{% include "./tpl/leftcolumn.html" %}#}
-    {% include "./tpl/bar.html" %} {#{% include "./tpl/branding.html" %}#} {#{%
-    include "./tpl/modal.html" %}#} {% include "./tpl/devmenu.html" %}
-  </body>
+  {% include "./tpl/footer.html" %} {#{% include "./tpl/leftcolumn.html" %}#}
+  {% include "./tpl/bar.html" %} {#{% include "./tpl/branding.html" %}#} {#{%
+  include "./tpl/modal.html" %}#} {% include "./tpl/devmenu.html" %}
+</body>
+
 </html>
