@@ -250,6 +250,12 @@ Pit Minor", "Sayuw: «Стало легче играть с приходом Р�
                       $(this).html() == 'Показать cоставы' ? $(this).html('Скрыть cоставы') : $(this).html('Показать cоставы');
                   });
                 });
+
+                $('#colblock0').on('shown.bs.collapse', function () {
+                  $('.opener[data-target="#colblock0"]').addClass('active');
+                }).on('hidden.bs.collapse', function () {
+                  $('.opener[data-target="#colblock0"]').removeClass('active');
+                });
                 </script>
                 <style>
                   .card-team .teamcard{display: none; transition: opacity 2s linear;}
@@ -399,24 +405,30 @@ Pit Minor", "Sayuw: «Стало легче играть с приходом Р�
             <div class="hblock">
               <h3>Призовые issue 951</h3><b></b>
               
-              <div>
-                $205,000
-                <span href="#" class="opener" data-toggle="collapse" data-target="#colblock0"></span>
-              </div>
-
+              <span>
+                <span class="openerb collapsed" data-toggle="collapse" data-target="#colblock0">$200k <i class="opener fas fa-chevron-right"></i></span>
+              </span>
             </div>
 
-            <div class="g582 collapse show" id="colblock0">colblock0</div>
-
             <style>
-              .table td.td-gray{
-                /* background-color: #edeef2; */
-                background: linear-gradient(180deg, rgb(255, 255, 255) 0%, #edeef2 100%);
-                border-bottom: 1px solid #e0e0e0 ;
+              .openerb {
+                 cursor: pointer;
+                 color: #F14800;
+              }
+              .openerb.collapsed{
+                color: #000;
+              }
+              .openerb.collapsed .opener{
+                  transform: rotate(0deg);
+              }
+              .openerb .opener{
+                  transform: rotate(90deg);
               }
             </style>
 
-            <section class="tours-winners">
+            <div class="collapse" id="colblock0">
+              
+              <section class="tours-winners">
               <table class="table table-hover table-striped table-sm" style="table-layout: auto !important;">
                 <tbody>
                   {% for i in 1..20 %}
@@ -457,7 +469,7 @@ Pit Minor", "Sayuw: «Стало легче играть с приходом Р�
                     <tr>
                       <td>
                         <a href="#" class="teamNameIco">
-                          <picture>
+                          <picture >
                             <source type="image/webp" srcset="./img/dummy/{{random(teamlogo)}}.png">
                             <img src="./img/dummy/{{random(teamlogo)}}.png" alt="">
                           </picture>
@@ -466,10 +478,10 @@ Pit Minor", "Sayuw: «Стало легче играть с приходом Р�
                       </td>
                       <td style="line-height: 1;">
                         <a href="#" class="tour tour_sm">
-                          <!-- <picture>
+                          <picture style="display: none;">
                             <source type="image/webp" srcset="./img/dummy/tour3.png">
                             <img src="./img/dummy/tour4.png" alt="">
-                          </picture> -->
+                          </picture> 
                           {{random(tour)}}
                         </a>
                       </td>
@@ -495,88 +507,124 @@ Pit Minor", "Sayuw: «Стало легче играть с приходом Р�
               </table>
             </section>
 
+            </div>
+
+            <style>
+              .table td.td-gray{
+                /* background-color: #edeef2; */
+                background: linear-gradient(180deg, rgb(255, 255, 255) 0%, #edeef2 100%);
+                border-bottom: 1px solid #e0e0e0 ;
+              }
+            </style>
+
+          
             <div class="hblock">
               <h3>Призовые issue 951</h3><b></b>
+              <span>
+                <span class="openerb opener-shevron" data-toggle="collapse" data-target="#colblock1"><u>$200k</u></span>
+              </span>
+              <style>
+                .opener-shevron{
+                  background: #F14800;
+                  color:#fff;
+                  padding: 0 5px;
+                  min-width: 60px;
+                  text-align: center;
+                  transform: skewX(-10deg);
+                  cursor: pointer;
+                }
+                .opener-shevron.collapsed{
+                  background: #edeef2;
+                  color:#000000;
+                }
+                .opener-shevron u{
+                  transform: skewX(10deg);
+                  text-decoration: none;
+                  display: inline-block;
+                }
+              </style>
             </div>
-            <section class="tours-winners">
-              <table class="table table-hover table-striped table-sm" style="table-layout: auto !important;">
-                <tbody>
-                  
-                  {% for i in 1..21 %}
-                    {% if i == 5 or i == 9 or i == 13 or i == 17 or i == 21 %}
-                    <tr style="border-top: 1px #E0E0E0 solid;">
-                    {% else %}
-                    <tr>
-                    {% endif %}
-
-                      {% if i == 5 %}
-                        <td class="tplc pl{{i}}" rowspan="4"> 
-                          5-8
-                        </td>
-                      {% elseif i == 6 or i == 7 or i == 8 %}
-
-                      {% elseif i == 9 %}
-                        <td class="tplc pl{{i}}" rowspan="4"> 
-                            9-12
-                        </td>
-                      {% elseif i == 10 or i == 11 or i == 12 %}
-                      {% elseif i == 13 %}
-                        <td class="tplc pl{{i}}" rowspan="4"> 
-                            13-16
-                        </td>
-                      {% elseif i == 14 or i == 15 or i == 16 %}
-                      {% elseif i == 17 %}
-                        <td class="tplc pl{{i}}" rowspan="4"> 
-                            17-20
-                        </td>
-                      {% elseif i == 18 or i == 19 or i == 20 %}
+            <div class="collapse show" id="colblock1">
+              <section class="tours-winners">
+                <table class="table table-hover table-striped table-sm" style="table-layout: auto !important;">
+                  <tbody>
+                    
+                    {% for i in 1..21 %}
+                      {% if i == 5 or i == 9 or i == 13 or i == 17 or i == 21 %}
+                      <tr style="border-top: 1px #E0E0E0 solid;">
                       {% else %}
-                        <td class="tplc pl{{i}}" style="width: 3rem;">
-                          {{i}}
-                        </td>
+                      <tr>
                       {% endif %}
 
-                      <td>
-                        <a href="#" class="teamNameIco">
-                          <picture>
-                            <source type="image/webp" srcset="./img/dummy/{{random(teamlogo)}}.png">
-                            <img src="./img/dummy/{{random(teamlogo)}}.png" alt="">
-                          </picture>
-                          <span>{{random(team)}}</span>
-                        </a>
-                      </td>
+                        {% if i == 5 %}
+                          <td class="tplc pl{{i}}" rowspan="4"> 
+                            5-8
+                          </td>
+                        {% elseif i == 6 or i == 7 or i == 8 %}
 
-
-                      <td class="frow">
-                      <div class="tour_invite tour_sm">
-                        <a href="#" class="tour">
-                          <!-- <picture>
-                            <source type="image/webp" srcset="./img/dummy/{{random(tourlogo)}}.png">
-                            <img src="./img/dummy/{{random(tourlogo)}}.png" alt="">
-                          </picture> -->
-                          {{random(tour)}}
-                        </a>
-                      </div>
-                    </td>
-
-                      <td class="text-right">
-                        {% if i < 5 %} 
-                        ${{22-i}}5,000
-                        {% elseif i == 5 or i == 6 or i == 7 or i == 8 %}$120,000
-                        {% elseif i == 9 or i == 10 or i == 11 or i == 12 %}$70,000
-                        {% elseif i == 13 or i == 14 or i == 15 or i == 16 %}$40,000
-                        {% elseif i == 17 or i == 18 or i == 19 or i == 20 %}$20,000
+                        {% elseif i == 9 %}
+                          <td class="tplc pl{{i}}" rowspan="4"> 
+                              9-12
+                          </td>
+                        {% elseif i == 10 or i == 11 or i == 12 %}
+                        {% elseif i == 13 %}
+                          <td class="tplc pl{{i}}" rowspan="4"> 
+                              13-16
+                          </td>
+                        {% elseif i == 14 or i == 15 or i == 16 %}
+                        {% elseif i == 17 %}
+                          <td class="tplc pl{{i}}" rowspan="4"> 
+                              17-20
+                          </td>
+                        {% elseif i == 18 or i == 19 or i == 20 %}
                         {% else %}
-                          ${{22-i}},000
+                          <td class="tplc pl{{i}}" style="width: 3rem;">
+                            {{i}}
+                          </td>
                         {% endif %}
-                      </td>
-                    
-                    </tr>
-                  {% endfor %}
 
-                </tbody>
-              </table>
-            </section>
+                        <td>
+                          <a href="#" class="teamNameIco">
+                            <picture>
+                              <source type="image/webp" srcset="./img/dummy/{{random(teamlogo)}}.png">
+                              <img src="./img/dummy/{{random(teamlogo)}}.png" alt="">
+                            </picture>
+                            <span>{{random(team)}}</span>
+                          </a>
+                        </td>
+
+
+                        <td class="frow">
+                        <div class="tour_invite tour_sm">
+                          <a href="#" class="tour">
+                            <!-- <picture>
+                              <source type="image/webp" srcset="./img/dummy/{{random(tourlogo)}}.png">
+                              <img src="./img/dummy/{{random(tourlogo)}}.png" alt="">
+                            </picture> -->
+                            {{random(tour)}}
+                          </a>
+                        </div>
+                      </td>
+
+                        <td class="text-right">
+                          {% if i < 5 %} 
+                          ${{22-i}}5,000
+                          {% elseif i == 5 or i == 6 or i == 7 or i == 8 %}$120,000
+                          {% elseif i == 9 or i == 10 or i == 11 or i == 12 %}$70,000
+                          {% elseif i == 13 or i == 14 or i == 15 or i == 16 %}$40,000
+                          {% elseif i == 17 or i == 18 or i == 19 or i == 20 %}$20,000
+                          {% else %}
+                            ${{22-i}},000
+                          {% endif %}
+                        </td>
+                      
+                      </tr>
+                    {% endfor %}
+
+                  </tbody>
+                </table>
+              </section>
+            </div>
 
             <div class="hblock">
 
